@@ -37,6 +37,11 @@ function getJwtSecret() {
 export function startGithubLogin(req, res) {
   const clientId = process.env.GITHUB_CLIENT_ID;
   const callbackUrl = process.env.GITHUB_CALLBACK_URL;
+    console.log('GitHub OAuth configuration:', {
+    clientIdExists: Boolean(clientId),
+    clientSecretExists: Boolean(process.env.GITHUB_CLIENT_SECRET),
+    callbackUrlExists: Boolean(callbackUrl)
+  });
 
   if (!clientId || !process.env.GITHUB_CLIENT_SECRET || !callbackUrl) {
     return res.status(503).send('GitHub OAuth is not configured. Add the GitHub settings to your .env file.');
